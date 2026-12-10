@@ -82,11 +82,15 @@ p { margin: 0; }
 .site-nav .navbar { min-height: var(--nav-h); padding: 0; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
 .brand-mark {
-  width: 38px; height: 38px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--ink); color: var(--c60);
-  font-family: var(--f-serif); font-size: 17px; letter-spacing: -.02em;
-  transition: background-color .6s var(--ease), color .6s var(--ease);
+  display: inline-grid;
+  place-items: center;      /* centers the text both ways */
+  width: 38px;              /* keep your current size */
+  height: 38px;
+  border-radius: 50%;
+  line-height: 1;           /* removes the extra line-height offset */
+  text-align: center;
+  padding-left: 0.04em;     /* cancels the trailing letter-spacing, so it shifts the text right */
+  padding-bottom: 0.06em;   /* optical nudge, since serif caps sit high */
 }
 .brand-name { font-family: var(--f-serif); font-size: 21px; letter-spacing: -.01em; }
 .site-nav .nav-link {
